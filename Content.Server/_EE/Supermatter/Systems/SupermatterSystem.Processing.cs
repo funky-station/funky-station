@@ -529,7 +529,7 @@ public sealed partial class SupermatterSystem
         }
 
         // Only announce every YellTimer seconds
-        if (_timing.CurTime < sm.YellLast + sm.YellTimer)
+        if (_SmTiming.CurTime < sm.YellLast + sm.YellTimer)
             return;
 
         // Recovered after the delamination point
@@ -547,7 +547,7 @@ public sealed partial class SupermatterSystem
         // Oh god oh fuck
         if (sm.Delamming && sm.DelamAnnounced)
         {
-            var seconds = Math.Ceiling(sm.DelamEndTime.TotalSeconds - _timing.CurTime.TotalSeconds);
+            var seconds = Math.Ceiling(sm.DelamEndTime.TotalSeconds - _SmTiming.CurTime.TotalSeconds);
 
             if (seconds <= 0)
                 return;
@@ -653,7 +653,7 @@ public sealed partial class SupermatterSystem
         // Ensure status, otherwise the wrong speech sound may be used
         HandleStatus(uid, sm);
 
-        sm.YellLast = _timing.CurTime;
+        sm.YellLast = _SmTiming.CurTime;
         _chat.TrySendInGameICMessage(uid, message, InGameICChatType.Speak, hideChat: false, checkRadioPrefix: true);
         _radio.SendRadioMessage(uid, message, channel, uid);
     }
@@ -710,7 +710,7 @@ public sealed partial class SupermatterSystem
         if (!sm.Delamming)
         {
             sm.Delamming = true;
-            sm.DelamEndTime = _timing.CurTime + TimeSpan.FromSeconds(sm.DelamTimer);
+            sm.DelamEndTime = _SmTiming.CurTime + TimeSpan.FromSeconds(sm.DelamTimer);
             AnnounceCoreDamage(uid, sm);
         }
 
@@ -720,7 +720,7 @@ public sealed partial class SupermatterSystem
             AnnounceCoreDamage(uid, sm);
         }
 
-        if (_timing.CurTime < sm.DelamEndTime)
+        if (_SmTiming.CurTime < sm.DelamEndTime)
             return;
 
         var mapId = Transform(uid).MapID;
@@ -949,20 +949,20 @@ public sealed partial class SupermatterSystem
     /// </summary>
     private void HandleAccent(EntityUid uid, SupermatterComponent sm)
     {
-        if (sm.AccentLastTime >= _timing.CurTime || !_random.Prob(0.05f))
+        if (sm.AccentLastTime >= _SmTiming.CurTime || !_random.Prob(0.05f))
             return;
 
         var aggression = Math.Min((sm.Damage / 800) * (sm.Power / 2500), 1) * 100;
         var nextSound = Math.Max(Math.Round((100 - aggression) * 5), sm.AccentMinCooldown);
         var sound = sm.CalmAccent;
 
-        if (sm.AccentLastTime + TimeSpan.FromSeconds(nextSound) > _timing.CurTime)
+        if (sm.AccentLastTime + TimeSpan.FromSeconds(nextSound) > _SmTiming.CurTime)
             return;
 
         if (sm.Status >= SupermatterStatusType.Danger)
             sound = sm.DelamAccent;
 
-        sm.AccentLastTime = _timing.CurTime;
+        sm.AccentLastTime = _SmTiming.CurTime;
         _audio.PlayPvs(sound, Transform(uid).Coordinates);
     }
 }

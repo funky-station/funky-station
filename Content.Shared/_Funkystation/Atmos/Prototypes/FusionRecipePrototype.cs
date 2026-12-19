@@ -11,7 +11,7 @@ using Content.Shared._Funkystation.Atmos.HFR;
 namespace Content.Shared._Funkystation.Atmos.Prototypes
 {
     [Prototype("fusionRecipe")]
-    public sealed class FusionRecipePrototype : IPrototype
+    public sealed partial class FusionRecipePrototype : IPrototype
     {
         [IdDataField]
         public string ID { get; private set; } = default!;

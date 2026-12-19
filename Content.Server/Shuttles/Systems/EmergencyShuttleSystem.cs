@@ -88,7 +88,7 @@ public sealed partial class EmergencyShuttleSystem : EntitySystem
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly SharedMapSystem _mapSystem = default!;
     [Dependency] private readonly AccessReaderSystem _reader = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
+    //[Dependency] private readonly ChatSystem _chatSystem = default!;
     [Dependency] private readonly CommunicationsConsoleSystem _commsConsole = default!;
     [Dependency] private readonly DeviceNetworkSystem _deviceNetworkSystem = default!;
     [Dependency] private readonly DockingSystem _dock = default!;
@@ -365,7 +365,7 @@ public sealed partial class EmergencyShuttleSystem : EntitySystem
 
         if (result.ResultType == ShuttleDockResultType.GoodLuck)
         {
-            _chatSystem.DispatchStationAnnouncement(
+            _chat.DispatchStationAnnouncement(
                 result.Station,
                 Loc.GetString("emergency-shuttle-good-luck"),
                 playDefaultSound: false);
@@ -395,7 +395,7 @@ public sealed partial class EmergencyShuttleSystem : EntitySystem
             ? "emergency-shuttle-nearby"
             : "emergency-shuttle-docked";
 
-        _chatSystem.DispatchStationAnnouncement(
+        _chat.DispatchStationAnnouncement(
             result.Station,
             Loc.GetString(
                 locKey,
@@ -474,7 +474,7 @@ public sealed partial class EmergencyShuttleSystem : EntitySystem
         {
             while (query.MoveNext(out var uid, out _))
             {
-                _chatSystem.DispatchStationAnnouncement(uid, ev.CancelMessage, Loc.GetString("Station"), false);
+                _chat.DispatchStationAnnouncement(uid, ev.CancelMessage, Loc.GetString("Station"), false);
             }
 
             _roundEnd.CancelRoundEndCountdown(null, false, false);

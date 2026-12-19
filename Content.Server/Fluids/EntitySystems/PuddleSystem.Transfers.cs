@@ -26,7 +26,7 @@ namespace Content.Server.Fluids.EntitySystems;
 public sealed partial class PuddleSystem
 {
     [Dependency] private readonly OpenableSystem _openable = default!;
-    [Dependency] private readonly PopupSystem _popups = default!;
+    //[Dependency] private readonly PopupSystem _popups = default!;
 
     private void InitializeTransfers()
     {
@@ -65,7 +65,7 @@ public sealed partial class PuddleSystem
             }
             else
             {
-                _popups.PopupEntity(Loc.GetString("mopping-system-full", ("used", args.Target)), args.Target, args.User);
+                _popup.PopupEntity(Loc.GetString("mopping-system-full", ("used", args.Target)), args.Target, args.User);
             }
 
             return;
@@ -85,7 +85,7 @@ public sealed partial class PuddleSystem
             }
             else
             {
-                _popups.PopupEntity(Loc.GetString("mopping-system-full", ("used", entity.Owner)), entity, args.User);
+                _popup.PopupEntity(Loc.GetString("mopping-system-full", ("used", entity.Owner)), entity, args.User);
             }
         }
     }

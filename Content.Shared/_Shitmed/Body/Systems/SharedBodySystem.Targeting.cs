@@ -40,7 +40,7 @@ public partial class SharedBodySystem
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
+    //[Dependency] private readonly DamageableSystem _damageable = default!;
 
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     private readonly string[] _severingDamageTypes = { "Slash", "Pierce", "Blunt" };
@@ -92,7 +92,7 @@ public partial class SharedBodySystem
             && damage <= entity.Comp.IntegrityThresholds[TargetIntegrity.HeavilyWounded]
             && _queryTargeting.HasComp(body)
             && !_mobState.IsDead(body))
-            _damageable.TryChangeDamage(entity, GetHealingSpecifier(entity), canSever: false, targetPart: GetTargetBodyPart(entity));
+            Damageable.TryChangeDamage(entity, GetHealingSpecifier(entity), canSever: false, targetPart: GetTargetBodyPart(entity));
     }
 
     public override void Update(float frameTime)
@@ -100,7 +100,7 @@ public partial class SharedBodySystem
         base.Update(frameTime);
         _integrityJobQueue.Process();
 
-        if (!_timing.IsFirstTimePredicted)
+        if (!_gameTiming.IsFirstTimePredicted)
             return;
 
         using var query = EntityQueryEnumerator<BodyPartComponent>();
@@ -212,7 +212,7 @@ public partial class SharedBodySystem
                 if (canEvade && TryEvadeDamage(entity, GetEvadeChance(targetType)))
                     continue;
 
-                var damageResult = _damageable.TryChangeDamage(part.FirstOrDefault().Id, damage * partMultiplier, ignoreResistances, canSever: canSever);
+                var damageResult = Damageable.TryChangeDamage(part.FirstOrDefault().Id, damage * partMultiplier, ignoreResistances, canSever: canSever);
                 if (damageResult != null && damageResult.GetTotal() != 0)
                     landed = true;
             }
@@ -289,7 +289,7 @@ public partial class SharedBodySystem
 
         return TargetBodyPart.Torso; // Default to torso if something goes wrong
     }
-    
+
     /// <summary>
     /// funky station: get a random body part with an optional blacklist!
     /// useful for not wanting to get torso, or head.
@@ -312,7 +312,7 @@ public partial class SharedBodySystem
             {
                 if (blacklist!.Contains(part))
                     continue;
-                
+
                 return part;
             }
 

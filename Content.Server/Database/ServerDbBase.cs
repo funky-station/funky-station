@@ -898,7 +898,7 @@ namespace Content.Server.Database
             await using var db = await GetDb();
 
             var players = await db.DbContext.Player
-                .Where(player => playerIds.Contains(player.UserId))
+                .Where(player => ((IEnumerable<Guid>)playerIds).Contains(player.UserId))
                 .ToListAsync();
 
             var round = new Round
@@ -914,6 +914,7 @@ namespace Content.Server.Database
 
             return round.Id;
         }
+
 
         public async Task<Round> GetRound(int id)
         {
@@ -932,7 +933,7 @@ namespace Content.Server.Database
 
             // ReSharper disable once SuggestVarOrType_Elsewhere
             Dictionary<Guid, int> players = await db.DbContext.Player
-                .Where(player => playerIds.Contains(player.UserId))
+                .Where(player => ((IEnumerable<Guid>)playerIds).Contains(player.UserId))
                 .ToDictionaryAsync(player => player.UserId, player => player.Id);
 
             foreach (var player in playerIds)

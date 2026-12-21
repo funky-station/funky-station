@@ -34,7 +34,7 @@ public sealed partial class MoodDisplay : Control
         IoCManager.InjectDependencies(this);
 
         if (shared)
-            MoodNameLabel.SetMarkup($"{mood.GetLocName()} {GetSharedString()}");
+            MoodNameLabel.SetMarkup($"{mood.GetLocName()} {GetSharedString()}", tagsAllowed: null);
         else
             MoodNameLabel.SetMarkup(mood.GetLocName());
         MoodDescLabel.SetMarkup(mood.GetLocDesc());

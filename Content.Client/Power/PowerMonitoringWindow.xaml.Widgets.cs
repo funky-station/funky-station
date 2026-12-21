@@ -337,7 +337,7 @@ public sealed partial class PowerMonitoringWindow
             SystemWarningPanel.Visible = true;
         }
 
-        SystemWarningLabel.SetMessage(msg);
+        SystemWarningLabel.SetMessage(msg, tagsAllowed: null);
     }
 
     private void SwitchTabsBasedOnPowerMonitoringConsoleGroup(PowerMonitoringConsoleGroup group)

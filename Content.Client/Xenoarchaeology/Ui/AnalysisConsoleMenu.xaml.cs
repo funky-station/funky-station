@@ -135,9 +135,9 @@ public sealed partial class AnalysisConsoleMenu : FancyWindow
 
         _hideExtractInfoIn = _timing.CurTime + ExtractInfoDisplayForDuration;
 
-        ExtractionResearchLabel.SetMessage(extractionMessage);
+        ExtractionResearchLabel.SetMessage(extractionMessage, tagsAllowed: null);
 
-        ExtractionSumLabel.SetMarkup(Loc.GetString("analysis-console-extract-sum", ("value", _extractionSum)));
+        ExtractionSumLabel.SetMarkup(Loc.GetString("analysis-console-extract-sum", ("value", _extractionSum)), tagsAllowed: null);
 
         _audio.PlayGlobal(_owner.Comp.ScanFinishedSound, _owner, AudioParams.Default.WithVolume(1f));
         OnExtractButtonPressed?.Invoke();
@@ -194,7 +194,7 @@ public sealed partial class AnalysisConsoleMenu : FancyWindow
             return;
 
         var nodeId = _xenoArtifact.GetNodeId(node.Value);
-        IDValueLabel.SetMarkup(Loc.GetString("analysis-console-info-id-value", ("id", nodeId)));
+        IDValueLabel.SetMarkup(Loc.GetString("analysis-console-info-id-value", ("id", nodeId)), tagsAllowed: null);
 
         // If active, state is 2. else, it is 0 or 1 based on whether it is unlocked, or not.
         int lockedState;
@@ -203,7 +203,7 @@ public sealed partial class AnalysisConsoleMenu : FancyWindow
         else
             lockedState = node.Value.Comp.Locked ? 0 : 1;
 
-        LockedValueLabel.SetMarkup(Loc.GetString("analysis-console-info-locked-value", ("state", lockedState)));
+        LockedValueLabel.SetMarkup(Loc.GetString("analysis-console-info-locked-value", ("state", lockedState)), tagsAllowed: null);
 
         var percent = (float) node.Value.Comp.Durability / node.Value.Comp.MaxDurability;
         var color = percent switch
@@ -215,18 +215,18 @@ public sealed partial class AnalysisConsoleMenu : FancyWindow
         DurabilityValueLabel.SetMarkup(Loc.GetString("analysis-console-info-durability-value",
             ("color", color),
             ("current", node.Value.Comp.Durability),
-            ("max", node.Value.Comp.MaxDurability)));
+            ("max", node.Value.Comp.MaxDurability)), tagsAllowed: null);
 
         var hasInfo = _xenoArtifact.HasUnlockedPredecessor(artifact.Value, node.Value);
 
         EffectValueLabel.SetMarkup(Loc.GetString("analysis-console-info-effect-value",
             ("state", hasInfo),
-            ("info", _ent.GetComponentOrNull<MetaDataComponent>(node.Value)?.EntityDescription ?? string.Empty)));
+            ("info", _ent.GetComponentOrNull<MetaDataComponent>(node.Value)?.EntityDescription ?? string.Empty)), tagsAllowed: null);
 
         var predecessorNodes = _xenoArtifact.GetPredecessorNodes(artifact.Value.Owner, node.Value);
         if (!hasInfo)
         {
-            TriggerValueLabel.SetMarkup(Loc.GetString("analysis-console-info-effect-value", ("state", false)));
+            TriggerValueLabel.SetMarkup(Loc.GetString("analysis-console-info-effect-value", ("state", false)), tagsAllowed: null);
         }
         else
         {
@@ -240,11 +240,11 @@ public sealed partial class AnalysisConsoleMenu : FancyWindow
                 triggerStr.Append("- ");
                 triggerStr.Append(Loc.GetString(predecessor.Comp.TriggerTip!));
             }
-            TriggerValueLabel.SetMarkup(Loc.GetString("analysis-console-info-triggered-value", ("triggers", triggerStr.ToString())));
+            TriggerValueLabel.SetMarkup(Loc.GetString("analysis-console-info-triggered-value", ("triggers", triggerStr.ToString())), tagsAllowed: null);
         }
 
         ClassValueLabel.SetMarkup(Loc.GetString("analysis-console-info-class-value",
-            ("class", Loc.GetString($"artifact-node-class-{Math.Min(6, predecessorNodes.Count + 1)}"))));
+            ("class", Loc.GetString($"artifact-node-class-{Math.Min(6, predecessorNodes.Count + 1)}"))), tagsAllowed: null);
     }
 }
 

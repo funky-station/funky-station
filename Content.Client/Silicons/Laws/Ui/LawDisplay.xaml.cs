@@ -47,7 +47,7 @@ public sealed partial class LawDisplay : Control
         var lawIdentifierPlaintext = FormattedMessage.RemoveMarkupPermissive(lawIdentifier);
         var lawDescriptionPlaintext = FormattedMessage.RemoveMarkupPermissive(lawDescription);
 
-        LawNumberLabel.SetMarkup(lawIdentifier);
+        LawNumberLabel.SetMarkup(lawIdentifier, tagsAllowed: null);
         LawLabel.SetMessage(lawDescription);
 
         // If you can't talk, you can't state your laws...

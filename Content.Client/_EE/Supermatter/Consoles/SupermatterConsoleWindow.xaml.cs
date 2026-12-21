@@ -86,7 +86,7 @@ public sealed partial class SupermatterConsoleWindow : FancyWindow
                 VerticalAlignment = VAlignment.Center,
             };
 
-            label.SetMarkup(Loc.GetString("supermatter-console-window-no-supermatters"));
+            label.SetMarkup(Loc.GetString("supermatter-console-window-no-supermatters"), tagsAllowed: null);
 
             SupermattersTable.AddChild(label);
         }

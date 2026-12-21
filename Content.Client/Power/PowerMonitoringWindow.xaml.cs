@@ -94,7 +94,7 @@ public sealed partial class PowerMonitoringWindow : FancyWindow
             var msg = new FormattedMessage();
             msg.AddMarkupOrThrow(Loc.GetString("power-monitoring-window-station-name", ("stationName", stationName)));
 
-            StationName.SetMessage(msg);
+            StationName.SetMessage(msg, tagsAllowed: null);
         }
 
         else

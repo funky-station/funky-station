@@ -67,7 +67,7 @@ public sealed partial class ResourceOverviewWindow : FancyWindow
 
             var msg = new FormattedMessage();
             msg.AddMarkupOrThrow(Loc.GetString("resource-overview-window-station-name", ("stationName", stationName)));
-            StationName.SetMessage(msg);
+            StationName.SetMessage(msg, tagsAllowed: null);
         }
         else
         {

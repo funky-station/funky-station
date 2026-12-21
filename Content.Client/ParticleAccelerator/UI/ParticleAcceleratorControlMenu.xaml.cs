@@ -87,7 +87,7 @@ public sealed partial class ParticleAcceleratorControlMenu : FancyWindow
             tex.Texture = panelTex;
 
         StatusLabel.SetMarkup(Loc.GetString("particle-accelerator-control-menu-status-label"));
-        StatusStateLabel.SetMarkup(Loc.GetString("particle-accelerator-control-menu-status-unknown"));
+        StatusStateLabel.SetMarkup(Loc.GetString("particle-accelerator-control-menu-status-unknown"), tagsAllowed: null);
         PowerLabel.SetMarkup(Loc.GetString("particle-accelerator-control-menu-power-label"));
         StrengthLabel.SetMarkup(Loc.GetString("particle-accelerator-control-menu-strength-label"));
         BigAlarmLabel.SetMarkup(Loc.GetString("particle-accelerator-control-menu-alarm-control-1"));
@@ -181,7 +181,7 @@ public sealed partial class ParticleAcceleratorControlMenu : FancyWindow
             uiState.WirePowerBlock);
         StatusStateLabel.SetMarkup(Loc.GetString(uiState.Assembled
             ? "particle-accelerator-control-menu-status-operational"
-            : "particle-accelerator-control-menu-status-incomplete"));
+            : "particle-accelerator-control-menu-status-incomplete"), tagsAllowed: null);
         UpdatePowerState(uiState.State, uiState.Enabled, uiState.Assembled, uiState.MaxLevel);
         UpdatePreview(uiState);
         _lastDraw = uiState.PowerDraw;
@@ -247,7 +247,7 @@ public sealed partial class ParticleAcceleratorControlMenu : FancyWindow
 
         if (!_assembled)
         {
-            DrawValueLabel.SetMarkup(Loc.GetString("particle-accelerator-control-menu-draw-not-available"));
+            DrawValueLabel.SetMarkup(Loc.GetString("particle-accelerator-control-menu-draw-not-available"), tagsAllowed: null);
             return;
         }
 
@@ -262,7 +262,7 @@ public sealed partial class ParticleAcceleratorControlMenu : FancyWindow
 
         DrawValueLabel.SetMarkup(Loc.GetString("particle-accelerator-control-menu-draw-value",
             ("watts", $"{watts:##,##0}"),
-            ("lastReceive", $"{_lastReceive:##,##0}")));
+            ("lastReceive", $"{_lastReceive:##,##0}")), tagsAllowed: null);
     }
 }
 

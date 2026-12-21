@@ -73,7 +73,7 @@ public sealed partial class AtmosMonitoringConsoleWindow : FancyWindow
             var msg = new FormattedMessage();
             msg.TryAddMarkup(Loc.GetString("atmos-monitoring-window-station-name", ("stationName", stationName)), out _);
 
-            StationName.SetMessage(msg);
+            StationName.SetMessage(msg, tagsAllowed: null);
         }
 
         else

@@ -31,6 +31,12 @@ public static class RichTextLabelExt
         label.SetMessage(FormattedMessage.FromMarkupOrThrow(markup));
         return label;
     }
+     
+    public static RichTextLabel SetMarkup(this RichTextLabel label, string markup, Type[]? tagsAllowed)
+    {
+        label.SetMessage(FormattedMessage.FromMarkupOrThrow(markup), tagsAllowed: tagsAllowed);
+        return label;
+    }
 
      /// <summary>
      /// Sets the labels markup.<br/>

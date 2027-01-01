@@ -148,7 +148,7 @@
   - type: Tool
     useSound:
       collection: Welder
-    qualities: Welding
+    qualities: [ Welding ]
   - type: WeldingSparks
   - type: Welder
   - type: PointLight
